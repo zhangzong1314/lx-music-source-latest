@@ -2,16 +2,16 @@
   "name": "洛雪音乐源合集（11 源）",
   "updated": "2026-12-16",
   "list": [
-    { "name": "星澜 XingLan", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js" },
-    { "name": "解湘 JieXiang", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js" },
-    { "name": "QDY 全豆要", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js" },
-    { "name": "长青 ChangQing", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js" },
-    { "name": "轻量 QingLiang", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js" },
-    { "name": "溯音 SuYin", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js" },
-    { "name": "大鱼 Fish", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js" },
-    { "name": "幻音 HuanYin", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js" },
-    { "name": "HelloWorld", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js" },
-    { "name": "非常道 FeiChangDao", "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js" },
-    { "name": "星海 XingHai", "url": "https://raw.githubusercontent.com/zhangzong1314/lx-music-source-latest/main/xinghai-music-source.js" }
+    { "name": "星澜 XingLan", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js" },
+    { "name": "解湘 JieXiang", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js" },
+    { "name": "QDY 全豆要", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js" },
+    { "name": "长青 ChangQing", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js" },
+    { "name": "轻量 QingLiang", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js" },
+    { "name": "溯音 SuYin", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js" },
+    { "name": "大鱼 Fish", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js" },
+    { "name": "幻音 HuanYin", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js" },
+    { "name": "HelloWorld", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js" },
+    { "name": "非常道 FeiChangDao", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js" },
+    { "name": "星海 XingHai", "url": "https://gh-proxy.org/raw.githubusercontent.com/zhangzong1314/lx-music-source-latest/main/xinghai-music-source.js" }
   ]
 }
