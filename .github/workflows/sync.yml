@@ -15,56 +15,93 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
       - name: Fetch latest from source site
         run: |
           python3 - <<'PY'
-          import re, sys, pathlib, urllib.request, urllib.parse
+          import re, sys, time, pathlib, urllib.request, urllib.parse, urllib.error, ssl
 
-          PAGE = "https://zrcdy.dpdns.org/lx/vers.php"
-          BASE = "https://zrcdy.dpdns.org/lx/"
+          # 源站主域名偶发在 GitHub runner 上 TLS 被重置 / 读超时：多域名 + 多次重试兜底
+          HOSTS = [
+              "https://zrcdy.dpdns.org",
+              "https://yy.kxwa.top",
+          ]
           UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                 "(KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36")
           NAME_RE = re.compile(r"^xinghai-music-sourcev(\d+(?:\.\d+)*)\.js$")
           OUT = pathlib.Path("xinghai-music-source.js")
 
-          def get(url, binary=False):
-              req = urllib.request.Request(url, headers={"User-Agent": UA})
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  data = r.read()
-              return data if binary else data.decode("utf-8", "replace")
 
-          html = get(PAGE)
-          items, seen = [], set()
-          for row in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S | re.I):
-              cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)
-              if not cells:
-                  continue
-              name = re.sub(r"<[^>]+>", "", cells[0]).strip()
-              m = NAME_RE.match(name)
-              if not m or name in seen:
-                  continue
-              link = re.search(r'href="([^"]+)"', row, re.I)
-              if not link:
-                  continue
-              seen.add(name)
-              items.append((tuple(int(x) for x in m.group(1).split(".")),
-                            name, urllib.parse.urljoin(BASE, link.group(1))))
+          def get(url, binary=False, attempts=3, timeout=20):
+              last = None
+              for i in range(attempts):
+                  try:
+                      req = urllib.request.Request(url, headers={
+                          "User-Agent": UA,
+                          "Accept": "*/*",
+                          "Connection": "close",
+                      })
+                      ctx = ssl.create_default_context()
+                      with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+                          data = r.read()
+                      if not data:
+                          raise IOError("empty response")
+                      return data if binary else data.decode("utf-8", "replace")
+                  except Exception as e:
+                      last = e
+                      print(f"warn: attempt {i + 1}/{attempts} failed for {url}: {e}", file=sys.stderr)
+                      if i < attempts - 1:
+                          time.sleep(2 * (i + 1))
+              raise last
 
-          if not items:
-              sys.exit("no items parsed")
 
-          ver, name, url = max(items)
-          ver_s = ".".join(str(x) for x in ver)
-          data = get(url, binary=True).decode("utf-8", "replace")
-          old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-          if old.strip() == data.strip():
-              print(f"UP_TO_DATE v{ver_s} ({name})")
+          def fetch_from(host):
+              page = get(host + "/lx/vers.php")
+              items, seen = [], set()
+              for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S | re.I):
+                  cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)
+                  if not cells:
+                      continue
+                  name = re.sub(r"<[^>]+>", "", cells[0]).strip()
+                  m = NAME_RE.match(name)
+                  if not m or name in seen:
+                      continue
+                  link = re.search(r'href="([^"]+)"', row, re.I)
+                  if not link:
+                      continue
+                  seen.add(name)
+                  url = urllib.parse.urljoin(host + "/lx/", link.group(1))
+                  items.append((tuple(int(x) for x in m.group(1).split(".")),
+                                name, url))
+              if not items:
+                  raise RuntimeError(f"no items parsed from {host}")
+              ver, name, url = max(items)
+              data = get(url, binary=True).decode("utf-8", "replace")
+              if len(data) < 500:
+                  raise RuntimeError(f"suspicious payload ({len(data)}B) from {url}")
+              return ver, name, data
+
+
+          errs = []
+          for host in HOSTS:
+              try:
+                  ver, name, data = fetch_from(host)
+              except Exception as e:
+                  errs.append(f"{host}: {e}")
+                  print(f"warn: host {host} failed: {e}", file=sys.stderr)
+                  continue
+              ver_s = ".".join(str(x) for x in ver)
+              old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+              if old.strip() == data.strip():
+                  print(f"UP_TO_DATE v{ver_s} ({name})")
+                  sys.exit(0)
+              OUT.write_text(data, encoding="utf-8")
+              print(f"UPDATED v{ver_s} ({name}) {len(data)}B")
               sys.exit(0)
-          OUT.write_text(data, encoding="utf-8")
-          print(f"UPDATED v{ver_s} ({name}) {len(data)}B")
+          sys.exit("all hosts failed: " + "; ".join(errs))
           PY
 
       - name: Commit if changed
@@ -77,4 +114,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add xinghai-music-source.js
           git commit -m "sync: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          git push
+          for i in 1 2 3; do
+            git push && break
+            echo "push failed, retry $i"; sleep 5
+          done
