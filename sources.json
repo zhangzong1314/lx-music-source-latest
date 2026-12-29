@@ -1,17 +1,15 @@
 {
-  "name": "洛雪音乐源合集（11 源）",
-  "updated": "2026-12-16",
+  "name": "洛雪音乐源合集（9 源 · 2026-12-29 实测）",
+  "updated": "2026-12-29",
   "list": [
+    { "name": "仓库音源整合 All in One（推荐，全平台）", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js" },
     { "name": "星澜 XingLan", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js" },
     { "name": "解湘 JieXiang", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js" },
-    { "name": "QDY 全豆要", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js" },
-    { "name": "长青 ChangQing", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js" },
-    { "name": "轻量 QingLiang", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js" },
     { "name": "溯音 SuYin", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js" },
-    { "name": "大鱼 Fish", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js" },
-    { "name": "幻音 HuanYin", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js" },
-    { "name": "HelloWorld", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js" },
-    { "name": "非常道 FeiChangDao", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js" },
-    { "name": "星海 XingHai", "url": "https://gh-proxy.org/raw.githubusercontent.com/zhangzong1314/lx-music-source-latest/main/xinghai-music-source.js" }
+    { "name": "fish_music", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js" },
+    { "name": "豆包定制 DouBao", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js" },
+    { "name": "HYWmusic", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js" },
+    { "name": "轻量音源 QingLiang", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js" },
+    { "name": "BeYourDreams 融合源", "url": "https://gh-proxy.org/https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/aggregator/latest.js" }
   ]
 }
