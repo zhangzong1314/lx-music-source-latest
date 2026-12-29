@@ -10,6 +10,6 @@
     { "name": "豆包定制 DouBao", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js" },
     { "name": "HYWmusic", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js" },
     { "name": "轻量音源 QingLiang", "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js" },
-    { "name": "BeYourDreams 融合源", "url": "https://gh-proxy.org/https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/aggregator/latest.js" }
+    { "name": "BeYourDreams 融合源", "url": "https://gh-proxy.org/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/aggregator/latest.js" }
   ]
 }
